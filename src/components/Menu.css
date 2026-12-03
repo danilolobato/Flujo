@@ -1,0 +1,148 @@
+.menu {
+  position: relative;
+}
+
+.menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 40;
+  min-width: 250px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -18px rgba(18, 35, 58, 0.4);
+  animation: menu-in 0.16s var(--ease);
+}
+
+.menu__panel--left { left: 0; }
+.menu__panel--right { right: 0; }
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.menu__label {
+  padding: 8px 10px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.menu__item:hover:not(:disabled),
+.menu__item:focus-visible {
+  background: var(--hover);
+}
+
+.menu__item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.menu__item--on {
+  font-weight: 700;
+}
+
+.menu__item--danger {
+  color: var(--danger);
+}
+
+.menu__item .kbd {
+  margin-left: auto;
+}
+
+.menu__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+}
+
+.menu__sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+}
+
+.menu__swatches {
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px 8px;
+}
+
+.menu__form {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+}
+
+.menu__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.menu__form input:focus-visible {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-soft);
+  outline: 0;
+}
+
+.menu__add {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menu__add:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.menu__confirm {
+  padding: 6px 10px 8px;
+}
+
+.menu__confirm p {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.menu__confirm-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.menu__confirm-actions .menu__item {
+  justify-content: center;
+  width: auto;
+  flex: 1;
+  border: 1px solid var(--line);
+}
