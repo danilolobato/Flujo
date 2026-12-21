@@ -136,14 +136,14 @@ export default function App() {
 
       const mod = e.ctrlKey || e.metaKey
 
-      if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+      if (!typing && mod && e.key.toLowerCase() === 'z' && !e.shiftKey) {
         if (canUndo) {
           e.preventDefault()
           undo()
         }
         return
       }
-        if (
+      if (
         !typing &&
         ((mod && e.key.toLowerCase() === 'z' && e.shiftKey) ||
           (mod && e.key.toLowerCase() === 'y'))
@@ -155,7 +155,7 @@ export default function App() {
         return
       }
 
-      if (!typing && !mod && !e.altKey && e.key === '?') {
+      if (!modalState.open && !typing && !mod && !e.altKey && e.key === '?') {
         e.preventDefault()
         setShortcutsOpen((prev) => !prev)
         return
@@ -529,6 +529,7 @@ export default function App() {
       />
 
       <main className="stage">
+        <h1 className="sr-only">{board.name} · Flujo</h1>
         <div className={`board ${compactMode ? 'board--compact' : ''}`}>
           {filteredColumns.map((col, colIdx) => {
             const isOverCol = dragState.overColId === col.id && Boolean(dragState.cardId)

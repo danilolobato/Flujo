@@ -11,6 +11,16 @@ export const PRIORITIES = {
   high: { label: 'Alta', tone: 'high' },
 }
 
+// Fechas relativas al día de hoy para que el tablero demo no quede todo vencido.
+const dueDateFromToday = (days) => {
+  const date = new Date()
+  date.setDate(date.getDate() + days)
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 export const INITIAL_BOARD = {
   columns: [
     { id: 'todo', title: 'Por hacer', tone: 'todo', cardIds: ['c-1', 'c-2'] },
@@ -25,7 +35,7 @@ export const INITIAL_BOARD = {
       description: 'Definir colores contrastados para modo claro y oscuro.',
       tag: 'design',
       priority: 'medium',
-      dueDate: '2026-12-05',
+      dueDate: dueDateFromToday(3),
       subtasks: [
         { id: 's-1', text: 'Elegir paleta para modo claro', done: true },
         { id: 's-2', text: 'Ajustar contraste en modo oscuro', done: false },
@@ -38,7 +48,7 @@ export const INITIAL_BOARD = {
       description: 'Soporte para N (nueva tarjeta), / (buscar) y Ctrl+Z.',
       tag: 'dev',
       priority: 'high',
-      dueDate: '2026-12-03',
+      dueDate: dueDateFromToday(0),
       subtasks: [
         { id: 's-3', text: 'Atajo / en buscador', done: true },
         { id: 's-4', text: 'Atajos Ctrl+Z y Ctrl+Shift+Z', done: true },
@@ -52,7 +62,7 @@ export const INITIAL_BOARD = {
       description: 'Guardar estados previos y futuros para deshacer y rehacer cambios.',
       tag: 'dev',
       priority: 'high',
-      dueDate: '2026-12-02',
+      dueDate: dueDateFromToday(-2),
       subtasks: [
         { id: 's-6', text: 'Manejar past, present y future', done: true },
         { id: 's-7', text: 'Limitar historial a 30 pasos', done: false },
@@ -75,7 +85,7 @@ export const INITIAL_BOARD = {
       description: 'Logo animado, buscador con tecla / y selector de tema.',
       tag: 'docs',
       priority: 'low',
-      dueDate: '2026-11-30',
+      dueDate: dueDateFromToday(10),
       subtasks: [
         { id: 's-8', text: 'Crear componente Header', done: true },
       ],

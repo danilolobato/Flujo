@@ -21,7 +21,7 @@ export default function FilterBar({
         {Object.entries(tags).map(([key, info]) => (
           <button key={key} type="button" className="fchip" aria-pressed={selectedTag === key} onClick={() => onSelectTag(key)}>
             <span className={`fdot badge--${info.tone}`} aria-hidden="true" />
-            {info.label}
+            {info.label}{' '}
             <span className="fchip__n">{counts[key] ?? 0}</span>
           </button>
         ))}
