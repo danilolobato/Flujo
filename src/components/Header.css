@@ -6,11 +6,10 @@
   grid-template-columns: 1fr minmax(200px, 440px) 1fr;
   align-items: center;
   gap: 16px;
-  height: 60px;
+  height: 56px;
   padding: 0 24px;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
 }
 
 .hd__left {
@@ -39,11 +38,11 @@
   gap: 2px;
 }
 
-/* Logo: tres barras que se reacomodan al pasar el mouse */
+/* Logo: tres barras fijas */
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -53,30 +52,26 @@
   align-items: flex-end;
   flex: none;
   gap: 3px;
-  width: 32px;
-  height: 32px;
-  padding: 8px 7px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  padding: 7px 6px;
+  border-radius: 6px;
   background: var(--ink);
 }
 
 .logo__mark i {
   flex: 1;
-  border-radius: 2px;
+  border-radius: 1px;
   background: var(--on-ink);
-  transition: height 0.45s var(--ease);
 }
 
 .logo__mark i:nth-child(1) { height: 55%; }
 .logo__mark i:nth-child(2) { height: 100%; }
 .logo__mark i:nth-child(3) { height: 38%; }
-.logo:hover .logo__mark i:nth-child(1) { height: 100%; }
-.logo:hover .logo__mark i:nth-child(2) { height: 40%; }
-.logo:hover .logo__mark i:nth-child(3) { height: 75%; }
 
 .logo__name {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -87,15 +82,14 @@
   align-items: center;
   gap: 6px;
   max-width: 220px;
-  height: 36px;
+  height: 34px;
   padding: 0 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 6px;
   background: none;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  transition: background 0.15s;
 }
 
 .boardbtn:hover,
@@ -114,13 +108,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 38px;
+  height: 36px;
   padding: 0 10px 0 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--bg);
   color: var(--muted);
-  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
 .search:focus-within {
@@ -163,23 +156,18 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
+  height: 36px;
   padding: 0 8px 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--ink);
   color: var(--on-ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  transition: transform 0.2s var(--ease);
 }
 
 .newbtn:hover {
-  transform: translateY(-1px);
-}
-
-.newbtn:active {
-  transform: scale(0.97);
+  background: var(--focus);
 }
 
 .newbtn .kbd {
